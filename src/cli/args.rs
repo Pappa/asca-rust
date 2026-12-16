@@ -100,6 +100,21 @@ pub enum AscaCommand {
         /// Path to an alias file containing romanisations to and from.
         #[arg(short='l', long, verbatim_doc_comment, value_hint=clap::ValueHint::FilePath)]
         alias: Option<PathBuf>,
+    },
+    /// Validate rule syntax without words or application
+    Validate {
+        /// Path to a rsca file containing the rules to be validated.
+        /// - If -r is not provided, asca will look for a file in the current directory.
+        #[arg(short, long, verbatim_doc_comment, value_hint=clap::ValueHint::FilePath)]
+        rules: Option<PathBuf>,
+        
+        /// Rule string, or a rule fragment when -f is also given.
+        #[arg(short = 's', verbatim_doc_comment)]
+        string: Option<MaybeStdin<String>>,
+
+        /// Validate -s as a single field: input, output, context, or exception.
+        #[arg(short = 'f', value_enum, requires = "string")]
+        field: Option<super::validate::ValidateField>,
     }
 }
 

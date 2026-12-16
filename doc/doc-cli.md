@@ -12,6 +12,7 @@
     * [Seq](#seq-command)
     * [Conv](#conv-command)
     * [Trace](#trace-command)
+    * [Validate](#validate-command)
 * [Shell Completions](#shell-completions)
 
 ## File Formats
@@ -326,6 +327,21 @@ Options:
                 - If -r is not provided, asca will look for a file in the current directory.
     -l  <path>  Path to an alias file containing romanisations to and from.
     -h          Print help
+```
+### Validate Command
+```
+usage: asca validate [-r | --rules <path>] [-s <string>] [-f <field>] | [-h | --help]
+
+Validate rule syntax without words or application.
+
+Options:
+    -r  <path>      Path to a rsca file containing the rules to be validated.
+                    - If -r is not provided, asca will look for a file in the current directory.
+    -s  <string>    Validate a rule, or rule fragment when -f is also given.
+                    - e.g. `asca validate -s 's > ʃ / V_'`
+                    - e.g. `asca validate -s 'V_' -f context`
+    -f  <field>     Field to validate: input, output, context, or exception (requires -s).
+    -h              Print help
 ```
 
 ## Shell Completions

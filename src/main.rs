@@ -41,6 +41,13 @@ fn run() -> io::Result<()> {
         Some(AscaCommand::Trace { rules, word, alias }) => {
             cli::trace::run(rules, word.into_inner(), alias)
         },
+        Some(AscaCommand::Validate { rules, string, field }) => {
+            cli::validate::run(
+                rules,
+                string.map(|s| s.into_inner()),
+                field,
+            )
+        },
         None => Ok(()),
     }
 }

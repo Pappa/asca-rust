@@ -2,6 +2,7 @@
 
 mod meta;
 mod narrow;
+mod validate;
 
 use crate::{error::RuleSyntaxError, rule::{Lexer, Parser, Rule, RuleGroup}, word::{Phrase, Word}};
 
